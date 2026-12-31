@@ -133,7 +133,7 @@ fkmeans_raw <- function(Ytilde, x,
   w.Y <- c((x[2] - x[1]) / 2,
            diff(x, lag = 2) / 2,
            (x[length(x)] - x[length(x) - 1]) / 2)
-  DATAMAT <- t(Ytilde * w.Y)
+  DATAMAT <- t(Ytilde * sqrt(w.Y))
   algorithm <- match.arg(algorithm, c("Hartigan-Wong", "Lloyd", "Forgy", "MacQueen"))
   res <- stats::kmeans(x = DATAMAT, centers = k, iter.max = itermax,
                        nstart = nstart, algorithm = algorithm, trace = trace)
